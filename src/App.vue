@@ -1,8 +1,9 @@
 <script setup>
-import { ref, computed, watchEffect } from 'vue'
+import { ref, computed, watchEffect, defineAsyncComponent } from 'vue'
 import { games, sections } from './catalog'
 import Score from './Score.vue'
 import First from './First.vue'
+const Lab = defineAsyncComponent(()=>import('./Lab.vue'))
 
 const route = ref(location.hash.slice(1))
 const game = computed(()=>{
@@ -63,13 +64,7 @@ window.addEventListener('hashchange',()=>{
           <div><h1>{{current.title}}</h1><span v-if="section">{{sections[section].title}}</span></div>
         </div>
         <Score v-if="section==='score'" :key="game" :game="game"/>
-        <article v-else-if="section==='lab'" class="lab">
-          <strong>В разработке</strong>
-          <h2>Когда выгоднее закончить раунд?</h2>
-          <p>Первый эксперимент сравнит две стратегии. Одна завершает раунд при первой возможности, другая продолжает собирать карты ради дополнительных очков.</p>
-          <p>Сравним долю побед и среднее число очков при разном количестве игроков. Базовую игру и игру с дополнением рассмотрим отдельно.</p>
-          <p>Симуляции ещё не запускались.</p>
-        </article>
+        <Lab v-else-if="section==='lab'"/>
         <div v-else class="sections">
           <a v-for="id in current.sections" :key="id" :href="'#'+game+'/'+id" class="tool">
             <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">

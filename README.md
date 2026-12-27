@@ -6,7 +6,9 @@
 
 - [Тираны Подземья](https://duncle.github.io/AP-05-26-bg-hub/#tyrants) для 2–4 игроков. Категории соответствуют [листу издателя](https://media.lavkaigr.ru/uploads/TotU-Scoresheet-RUS_1mAL75D.pdf).
 - [Крылья](https://duncle.github.io/AP-05-26-bg-hub/#wings) для 2–5 игроков или до 7 с Азией. Выберите дополнения, введите суммы за цели и карты, количество жетонов и очки с трека колибри. [Правила игры и дополнений](https://wingspan.rulepop.com/).
-- [Sea Salt & Paper](https://duncle.github.io/AP-05-26-bg-hub/#sea-salt-paper) → [Лаборатория стратегий](https://duncle.github.io/AP-05-26-bg-hub/#sea-salt-paper/lab). Пока доступно описание первого эксперимента.
+- [Sea Salt & Paper](https://duncle.github.io/AP-05-26-bg-hub/#sea-salt-paper) → [Лаборатория стратегий](https://duncle.github.io/AP-05-26-bg-hub/#sea-salt-paper/lab). Сравнение восьми стратегий, пошаговый просмотр 120 партий, статистика карт и эксперименты с завершением раунда. База и «Больше соли» исследованы отдельно.
+
+  Расчёты выполняются в отдельном проекте BG Strategy Lab. Статический сайт читает сводки `public/research/summary.json` и `positions.json`, затем по запросу загружает отдельную запись `game-<id>.json`. Обновляйте все эти файлы из одной серии `runs/publish`. Размеры исследований и целостность записей проверяет `npm test`. На GitHub Pages нет сервера расчётов. Локальный конструктор доступен при запуске сборки через BG Strategy Lab.
 - [Первый игрок](https://duncle.github.io/AP-05-26-bg-hub/#first) выбирает одно из одновременных касаний. На устройствах без мультитача используйте выбор по номеру.
 
 ## Разработка

@@ -41,7 +41,8 @@ test('strategy lab has its own link and navigation',async({page})=>{
   await page.getByText('Лаборатория стратегий').click()
   await expect(page).toHaveURL(/#sea-salt-paper\/lab$/)
   await page.reload()
-  await expect(page.getByText('В разработке')).toBeVisible()
+  await expect(page.locator('.research .metrics')).toBeVisible()
+  await expect(page.getByText('Конструктор',{exact:true})).toHaveCount(0)
   await page.goBack()
   await expect(page.getByRole('link',{name:/Лаборатория/})).toBeVisible()
   await page.goto('/#sea-salt-paper/score')
@@ -65,3 +66,30 @@ test('multi-touch waits for two and chooses one, then resets',async({page})=>{
   await expect(page.locator('.finger')).toHaveCount(0)
 })
 
+
+test('research on mobile, seat view, replay alternatives and filtered positions',async({page})=>{
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/#sea-salt-paper/lab')
+  const click=name=>page.getByRole('button',{name,exact:true}).click()
+  await click('Смотреть решение →')
+  await expect(page.locator('.felt')).toBeVisible()
+  await expect(page.getByLabel('Шаг партии')).toHaveValue('42')
+  await page.getByLabel('Знание карт').selectOption('known')
+  await expect(page.getByText(/Справа доля побед по 300/)).toBeVisible()
+  await page.getByLabel('Режим просмотра').selectOption('1')
+  await expect(page.getByText(/Остаток колоды/)).toHaveCount(0)
+  await click('Шаг вперёд')
+  await expect(page.getByLabel('Шаг партии')).toHaveValue('43')
+  await click('Шаг назад')
+  await click('← К списку')
+  await click('Эксперименты')
+  await page.getByLabel('Условие решения').selectOption('behind')
+  await click('Больше соли')
+  await click('4 игрока')
+  for(const name of ['Карты','Стратегии','Эволюция','Выводы','Обзор']){
+    await click(name)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  }
+  expect(errors).toEqual([])
+})
