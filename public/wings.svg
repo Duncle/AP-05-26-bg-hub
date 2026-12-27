@@ -1,22 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
-<path fill="#bce6d9" d="M0 0h600v320H0z"/>
-<circle cx="412" cy="111" r="76" fill="#fff3c8"/>
-<path fill="#98d7c3" d="M0 186 131 251 227 215 389 273 515 193 600 231V320H0Z"/>
-<path fill="#77c4b2" d="M0 237 167 291 317 259 445 297 600 215V320H0Z"/>
-<path fill="#50aa9b" d="M0 270 152 320H0ZM600 262 423 320H600Z"/>
-<path fill="#226776" d="M140 283 219 174 332 152 399 99 476 126 415 131 352 199 267 212Z"/>
-<path fill="#15495b" d="M140 283 247 195 267 212ZM399 99 476 126 414 119Z"/>
-<path fill="#f57341" d="M228 176 329 156 311 45 397 133 352 199 267 212Z"/>
-<path fill="#ffbe57" d="M267 212 354 160 352 199Z"/>
-<path fill="#fffcdd" d="M352 199 354 160 397 133Z"/>
-<path fill="#0b777c" d="M329 156 345 106 384 85 414 119 397 133Z"/>
-<path fill="#209c94" d="M345 106 384 85 397 133Z"/>
-<path fill="#113d53" d="M345 106 397 133 414 119Z"/>
-<circle cx="387" cy="118" r="4" fill="white"/>
-<path fill="#168e8a" d="M329 156 217 169 103 34 266 79Z"/>
-<path fill="#35b3a5" d="M103 34 266 79 329 156Z"/>
-<path fill="#105870" d="M103 34 217 169 329 156 217 135Z"/>
-<path fill="#167282" d="M103 34 217 135 329 156Z"/>
-<path fill="#dc4f2c" d="M311 45 345 106 329 156Z"/>
-<g fill="#318d7f"><path id="reed" d="M44 320 22 222 55 274 74 226 66 302 109 268 78 320Z"/><use href="#reed" transform="translate(600 -26) scale(-1 1.15)"/></g>
+  <defs>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#254566" flood-opacity=".28"/>
+    </filter>
+    <g id="grass">
+      <path fill="currentColor" d="M0 0Q-9-67-35-105Q-7-84 3 0ZM2 0Q14-58 46-78Q20-48 8 0ZM0 0L7-115 4 0Z"/>
+      <path fill="currentColor" d="M7-97Q-4-114 9-145Q17-124 7-97Z"/>
+    </g>
+  </defs>
+  <path fill="#b8d9ed" d="M0 0H600V320H0Z"/>
+  <circle cx="356" cy="145" r="118" fill="#eaf3f3"/>
+  <path fill="#d5e8f1" d="M0 87Q42 52 84 98Q123 95 158 117H0ZM600 38Q560 22 525 60Q489 56 458 78H600Z"/>
+  <path fill="#9fc6dc" d="M0 190Q93 190 190 237Q315 285 486 214Q544 190 600 184V320H0Z"/>
+  <path fill="#87aec6" d="M0 224Q64 226 149 269Q338 329 486 251L600 218V320H0Z"/>
+  <g color="#7398a3">
+    <use href="#grass" transform="translate(74 320) rotate(-17) scale(.8)"/>
+    <use href="#grass" transform="translate(491 320) rotate(18) scale(.73)"/>
+    <use href="#grass" transform="translate(579 320) rotate(-21)"/>
+  </g>
+  <g filter="url(#lift)">
+    <!-- Far wing -->
+    <path fill="#41495a" d="M325 166L383 68 470 19 451 41 476 31 445 58 469 51 437 74 455 71 409 101 378 159Z"/>
+    <path fill="#737e8b" d="M325 166L383 68 470 19 403 77 351 155Z"/>
+    <path fill="#df796a" d="M344 167L397 80 436 73 400 112 388 151Z"/>
+    <path fill="#ffb394" d="M362 160L400 94 418 91 388 151Z"/>
+    <!-- Forked tail -->
+    <path fill="#343a4b" d="M301 190Q195 218 46 191Q90 237 267 218Q192 270 105 297Q192 304 323 211Z"/>
+    <path fill="#f9f4e9" d="M292 202Q150 239 46 191Q148 215 301 190ZM105 297Q182 286 287 211L263 216Q195 264 105 297Z"/>
+    <path fill="#727985" d="M46 191Q109 224 220 222Q94 230 46 191ZM105 297Q187 284 307 196L323 211Q202 290 105 297Z"/>
+    <!-- Breast, head and bill -->
+    <path fill="#efe9dd" d="M239 210L319 161 375 135Q402 89 441 113L455 138 431 150Q402 204 336 213L275 218Z"/>
+    <path fill="#fffdf3" d="M277 214L371 158 422 137 431 150Q391 222 277 214Z"/>
+    <path fill="#f6947d" d="M239 210L325 164 389 157 342 197 275 218Z"/>
+    <path fill="#ffc5a4" d="M275 218L342 197 389 157 368 199 318 215Z"/>
+    <path fill="#a2aab2" d="M319 161L375 135Q402 89 441 113L455 138 425 131 385 160Z"/>
+    <path fill="#d6dbda" d="M375 135Q402 89 441 113L419 111Z"/>
+    <path fill="#303744" d="M389 134L422 116 446 124 482 133 447 136 425 131 404 139Z"/>
+    <circle cx="425" cy="124" r="6" fill="#151d2b"/>
+    <circle cx="427" cy="122" r="2" fill="white"/>
+    <!-- Layered flight feathers -->
+    <path fill="#353c4b" d="M361 167L271 67 95 23Q112 41 146 49L105 46Q119 63 154 68L119 68Q134 87 169 89L142 92Q155 107 190 110L165 115Q182 129 214 131L193 137Q209 151 242 151L225 159Q254 180 303 179L325 191Z"/>
+    <path fill="#737b87" d="M95 23L271 67 302 111ZM105 46L196 58 299 117ZM119 68L196 77 277 120ZM142 92L219 99 281 134ZM165 115L226 116 284 145ZM193 137L258 137 303 159Z"/>
+    <path fill="#a6adb0" d="M95 23L271 67 344 139 252 83Z"/>
+    <path fill="#ba574f" d="M204 72L272 77 361 167 325 191 235 146 263 147 214 118 243 121 198 92 240 102Z"/>
+    <path fill="#f68d77" d="M204 72L272 77 361 167 328 179 235 146 303 159 214 118 281 136 198 92 268 114Z"/>
+    <path fill="#ffbc99" d="M204 72L272 77 361 167 313 139 252 108 296 119Z"/>
+    <path fill="#fff1d8" d="M204 72L271 67 338 130 270 83Z"/>
+  </g>
+  <g color="#496f77" filter="url(#lift)">
+    <use href="#grass" transform="translate(25 327) rotate(-10) scale(.78)"/>
+    <use href="#grass" transform="translate(552 330) rotate(11) scale(1.03)"/>
+    <use href="#grass" transform="translate(598 333) rotate(-14) scale(.65)"/>
+  </g>
 </svg>
