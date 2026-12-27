@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <defs>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dy="6" dx="2" stdDeviation="3" flood-color="#002456" flood-opacity=".5"/>
+    </filter>
+    <g id="arms">
+      <path fill="#d94b22" d="M288 147L217 147 152 94 99 105 74 144 106 164 141 143 107 148 126 124 157 136 208 191 284 191Z"/>
+      <path fill="#ffb430" d="M74 144L99 105 152 94 217 147 151 115 108 118ZM107 148L126 124 141 143Z"/>
+      <path fill="#ff7921" d="M108 118L151 115 217 147 208 191 157 136Z"/>
+      <path fill="#ff861b" d="M281 151L182 168 144 217 103 220 70 189 98 244 161 246 208 199 283 196Z"/>
+      <path fill="#ffc033" d="M70 189L103 220 144 217 104 233ZM144 217L182 168 281 151 198 185Z"/>
+      <path fill="#bf391e" d="M161 246L198 185 281 151 283 196 208 199Z"/>
+      <path fill="#ff8b1c" d="M300 165L223 203 194 264 244 292 270 265 257 238 250 267 227 252 252 225 311 204Z"/>
+      <path fill="#ffbd30" d="M194 264L223 203 300 165 234 214ZM227 252L250 267 257 238 253 278Z"/>
+      <path fill="#d54821" d="M194 264L227 252 253 278 244 292ZM227 252L234 214 300 165 252 225Z"/>
+    </g>
+    <g id="fish">
+      <path fill="#fff3cd" d="M0 0L28-13 57 0 28 11ZM52 0L74-14V14Z"/>
+      <path fill="#a2e3e5" d="M0 0H57L28 11ZM52 0H74V14Z"/>
+    </g>
+  </defs>
+  <path fill="#17b8cb" d="M0 0H600V320H0Z"/>
+  <path fill="#71e2dd" d="M0 0H600V21L469 38 319 15 156 44 0 21Z"/>
+  <path fill="#0493b9" d="M0 70L155 96 298 74 460 104 600 65V320H0Z"/>
+  <path fill="#006599" d="M0 163L122 198 294 152 482 188 600 142V320H0Z"/>
+  <path fill="#064679" d="M0 228L170 277 317 222 437 271 600 208V320H0Z"/>
+  <path fill="#092f5c" d="M0 257L94 303 158 287 302 318 434 288 518 303 600 257V320H0Z"/>
+  <g fill="none" stroke="#90ede5" stroke-width="3">
+    <circle cx="184" cy="67" r="10"/><circle cx="200" cy="39" r="5"/>
+    <circle cx="552" cy="143" r="9"/><circle cx="566" cy="120" r="4"/>
+    <circle cx="42" cy="187" r="6"/><circle cx="409" cy="86" r="5"/>
+  </g>
+  <use href="#fish" transform="translate(449 57) scale(.8)"/>
+  <use href="#fish" transform="translate(516 79) scale(.55)"/>
+  <use href="#fish" transform="translate(118 66) scale(-.85 .85)"/>
+  <g filter="url(#lift)">
+    <use href="#arms"/>
+    <use href="#arms" transform="translate(600) scale(-1 1)"/>
+    <path fill="#ff841d" d="M216 109L239 57 298 29 361 56 385 112 361 178 300 209 235 174Z"/>
+    <path fill="#ffca43" d="M216 109L239 57 298 29 361 56 285 69Z"/>
+    <path fill="#ffab23" d="M216 109L285 69 361 56 312 123 235 174Z"/>
+    <path fill="#e5541d" d="M361 56L385 112 361 178 312 123Z"/>
+    <path fill="#f46a1c" d="M235 174L312 123 361 178 300 209Z"/>
+    <path fill="#cd4020" d="M312 123L361 178 300 209Z"/>
+    <path fill="#fff5ce" d="M236 129L258 115 279 130 263 151 242 147ZM324 130L344 115 365 129 360 147 339 151Z"/>
+    <g fill="#102741"><circle cx="262" cy="133" r="11"/><circle cx="340" cy="133" r="11"/></g>
+    <g fill="white"><circle cx="259" cy="129" r="4"/><circle cx="337" cy="129" r="4"/></g>
+  </g>
+</svg>

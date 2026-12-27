@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { games, rows, scores, standings } from './scoring'
+import { rows, scores, standings } from './scoring'
 const {game} = defineProps({game:String})
 const wings = game === 'wings'
 const storageKey = 'bg-score-v1-'+game
@@ -43,7 +43,6 @@ function edit(event, player, key) {
 }
 </script>
 <template>
-  <div class="heading"><img :src="'./'+game+'.svg'" alt=""><div><h1>{{games[game]}}</h1><span>Подсчёт очков</span></div></div>
   <div class="setup">
     <div class="line"><strong>Игроки</strong>
       <button v-for="n in max-1" :key="n" :aria-pressed="state.count===n+1" @click="state.count=n+1">{{n+1}}</button>
