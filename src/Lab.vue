@@ -3,14 +3,16 @@ import {ref,computed,onMounted,onUnmounted,watch,shallowRef,nextTick} from 'vue'
 import {names,info,types,local,api,num,pct,fetchJson,rowsFor,cardStats,sum} from './lab'
 import PaperCard from './PaperCard.vue'
 import LabPlayer from './LabPlayer.vue'
+import CardRanking from './CardRanking.vue'
 import './lab.css'
-const data=shallowRef(null), error=ref(''), tab=ref('Обзор')
-const tabs=['Обзор','Партии','Стратегии','Карты','Эксперименты','Эволюция','Выводы']
+const direct=new URLSearchParams(location.search).get('study')==='cards'
+const data=shallowRef(null), error=ref(''), tab=ref(direct?'Рейтинг карт':'Обзор')
+const tabs=['Обзор','Рейтинг карт','Партии','Стратегии','Карты','Эксперименты','Эволюция','Выводы']
 if(local)tabs.push('Конструктор')
 const gen=ref(7),weights={stop:'Порог',risk:'Риск',future:'Ценность перспективы',draw:'Приоритет колоды',deny:'Блокировка'}
 // Граница Хёффдинга для среднего вклада за партию от 0 до 1.
 const margin95=count=>Math.sqrt(Math.log(40)/(2*count))
-const n=ref(2),extra=ref(false),order=ref('all'),versus=ref('all'),bot=ref('all')
+const n=ref(2),extra=ref(direct),order=ref('all'),versus=ref('all'),bot=ref('all')
 const games=computed(()=>data.value.matrix.filter(g=>g.line.length===n.value&&g.extra===extra.value))
 const rows=computed(()=>games.value.flatMap(g=>Object.values(g.rows)))
 const ranked=computed(()=>rowsFor(games.value,order.value,versus.value,bot.value))
@@ -135,11 +137,12 @@ watch(tab,()=>{error.value=''})
       </template>
     </div>
     <div class="strip filters" v-if="!['Эволюция','Конструктор'].includes(tab)&&!(tab==='Партии'&&show)">
-      <b v-if="tab==='Стратегии'">Дуэли</b>
+      <b v-if="tab==='Стратегии'||tab==='Рейтинг карт'">Дуэли</b>
       <b v-else-if="tab==='Эксперименты'">Колода</b>
       <div class="strip" v-else><b>Игроки</b><button v-for="v in [2,3,4]" :key="v" :aria-pressed="n===v" @click="n=v;change()">{{v}}</button></div>
       <div class="strip"><button v-for="v in [false,true]" :key="String(v)" :aria-pressed="extra===v" @click="extra=v;change()">{{v?'Больше соли':'База'}}</button></div>
     </div>
+    <CardRanking v-if="tab==='Рейтинг карт'" :cards="data.cards" :extra="extra"/>
     <template v-if="tab==='Обзор'">
       <div class="metrics">
         <div><small>Партии турнира</small><strong>{{num(total)}}</strong></div>
@@ -166,10 +169,10 @@ watch(tab,()=>{error.value=''})
         </div>
         <div class="stack">
           <div class="panel feature">
-            <h4>Первый эксперимент</h4>
-          <h3>Дуэль · Остановиться на 7 или ждать 9?</h3>
-            <p>Порог 7 дал преимущество в {{pp(E.diff)}} п. п. против «Стоп 8».</p>
-            <button @click="tab='Эксперименты'">Разобрать результат ↗</button>
+            <h4>1,5 млн дуэлей · E03</h4>
+            <h3>Какую карту взять?</h3>
+            <p>Сравните карты на первых ходах, в середине и ближе к концу раунда.</p>
+            <button @click="tab='Рейтинг карт'">Открыть рейтинг ↗</button>
           </div>
           <div class="panel preview">
             <div class="fan"><PaperCard v-for="id in [6,12,56]" :key="id" :card="data.cards[id]"/></div>
@@ -216,6 +219,7 @@ watch(tab,()=>{error.value=''})
     </template>
     <template v-if="tab==='Карты'">
       <h3>Карты в руках лидеров</h3>
+      <button @click="tab='Рейтинг карт'">Что выгоднее взять в дуэли? →</button>
       <p>В какой доле случаев владелец карты получил максимум очков за раунд, включая ничьи. Выложенные карты тоже учтены. Раунды без начислений и победы русалками исключены.</p>
       <div class="split">
         <div class="panel ranking">

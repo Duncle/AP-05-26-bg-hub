@@ -1,9 +1,34 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {rankCards,estimate} from '../src/cardRating.js'
 
 const json = name=>JSON.parse(readFileSync(new URL('../public/research/'+name+'.json',import.meta.url)))
 const data=json('summary')
+
+test('one open decision per game, two complementary keep scores per distinct pair',()=>{
+  const {groups}=json('rating')
+  assert.deepEqual(groups.map(g=>g.count),[500000,1000000])
+  for(const g of groups){
+    let open=0,keep=0,net=0
+    for(const [key,r] of Object.entries(g.rows)){
+      const [n,a,b,q]=r.all
+      for(let j=0;j<4;j++)assert.equal(r.all[j],r.gain[j]+r.flat[j])
+      assert.ok(a<=2*n&&b<=2*n&&q<=4*n&&q*n>=(a-b)**2)
+      if(key.startsWith('keep/')){keep+=n;net+=a-b}
+      else open+=n
+    }
+    assert.deepEqual([open,keep,net],[g.count,2*(g.count-g.same),0])
+    for(let i=0;i<3;i++){
+      const ranking=rankCards(g,'keep','all',i)
+      assert.equal(ranking.length,g.extra?19:14)
+      assert.equal(ranking[0].type,g.extra?'seahorse':'mermaid')
+    }
+  }
+  assert.equal(estimate([100,130,100,60]).delta,.15)
+  assert.equal(estimate([0,0,0,0]),null)
+  assert.ok(estimate([10,12,10,8]).sparse)
+})
 
 test('each tournament series has a complete replay with legal decision indices',()=>{
   assert.equal(data.cards.length,66)

@@ -93,3 +93,27 @@ test('research on mobile, seat view, replay alternatives and filtered positions'
   }
   expect(errors).toEqual([])
 })
+
+test('card ranking, two decks, stages, immediate points and a paired comparison',async({page})=>{
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/?study=cards#sea-salt-paper/lab')
+  const rows=page.locator('.raterow')
+  await expect(rows).toHaveCount(19)
+  await expect(rows.first()).toContainText('Конёк')
+  await page.getByRole('button',{name:/Конёк · Середина/}).click()
+  await expect(page.locator('.explain')).toContainText('54,7%')
+  await page.getByRole('button',{name:/Акула · Конец/}).click()
+  await expect(page.locator('.situations')).toContainText('+5,1')
+  await page.getByLabel('Очки сразу').selectOption('flat')
+  await expect(page.getByRole('button',{name:/Акула · Конец/})).toHaveText('-1,5')
+  await page.locator('.ratehead button').last().click()
+  await page.getByText('Сброс или колода',{exact:true}).click()
+  await page.getByText('База',{exact:true}).click()
+  await expect(rows).toHaveCount(14)
+  for(const width of [320,390,1280]){
+    await page.setViewportSize({width,height:820})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  }
+  expect(errors).toEqual([])
+})
